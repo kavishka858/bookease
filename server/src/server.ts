@@ -41,4 +41,7 @@ const startServer = (port: number, attempt = 1) => {
   });
 };
 
-startServer(PORT);
+startServer(PORT);import authRoutes from './routes/authRoutes';
+
+// Existing middlewares යටතේ එකතු කරන්න
+app.use('/api/auth', authRoutes);

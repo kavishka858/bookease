@@ -1,9 +1,11 @@
 import express from 'express';
 import { getBookings, createBooking } from '../controllers/bookingController';
+import { protect } from '../middleware/authMiddleware';
 
 const router = express.Router();
 
-router.get('/', getBookings);
-router.post('/', createBooking);
+// protect middleware එක routes වලට එකතු කිරීම
+router.get('/', protect, getBookings);
+router.post('/', protect, createBooking);
 
 export default router;

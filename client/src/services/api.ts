@@ -1,16 +1,34 @@
 import axios from 'axios';
 
-// Server එක run වෙන port එක අනුව baseURL එක යොදන්න (දැනට port 5004)
 const API = axios.create({
-  baseURL: 'http://localhost:5004/api',
+  baseURL: 'http://localhost:5000/api',
 });
 
-export const fetchBookings = async () => {
-  const response = await API.get('/bookings');
+// Pass token in headers for protected requests
+API.interceptors.request.use((req) => {
+  const token = localStorage.getItem('token');
+  if (token) {
+    req.headers.Authorization = `Bearer ${token}`;
+  }
+  return req;
+});
+
+export const registerUser = async (userData: any) => {
+  const response = await API.post('/auth/register', userData);
   return response.data;
 };
 
-export const createBooking = async (bookingData: { user: string; title: string; date: string }) => {
+export const loginUser = async (userData: any) => {
+  const response = await API.post('/auth/login', userData);
+  return response.data;
+};
+
+export const createBooking = async (bookingData: any) => {
   const response = await API.post('/bookings', bookingData);
+  return response.data;
+};
+
+export const fetchBookings = async () => {
+  const response = await API.get('/bookings');
   return response.data;
 };

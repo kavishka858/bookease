@@ -2,6 +2,7 @@ import express, { Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import { connectDB } from './config/db';
+import authRoutes from './routes/authRoutes';
 import bookingRoutes from './routes/bookingRoutes';
 
 dotenv.config();
@@ -17,6 +18,7 @@ app.use(cors());
 app.use(express.json());
 
 // API Routes
+app.use('/api/auth', authRoutes);
 app.use('/api/bookings', bookingRoutes);
 
 app.get('/', (req: Request, res: Response) => {
@@ -41,7 +43,4 @@ const startServer = (port: number, attempt = 1) => {
   });
 };
 
-startServer(PORT);import authRoutes from './routes/authRoutes';
-
-// Existing middlewares යටතේ එකතු කරන්න
-app.use('/api/auth', authRoutes);
+startServer(PORT);
